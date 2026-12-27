@@ -24,7 +24,7 @@ const show=s=>{for(const q of SP)q.chip.classList.toggle('cur',q===s);info.textC
   const add=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;info.append(e);return e};add('small','',ZN[s.zone]);add('h3','',s.name);add('p','',s.text);
   if(s.act)add('button','btn',s.act[0]).addEventListener('click',()=>{if(s.act[1]=='slide')api.slide();else{big(false);endTour();$('scope').scrollIntoView({behavior:calm?'auto':'smooth'})}});
   const c=add('button','x','×');c.setAttribute('aria-label','അടയ്ക്കുക');c.addEventListener('click',()=>{endTour();view('all')});
-  if(innerWidth<821&&!model.classList.contains('big'))info.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+  if(innerWidth<821&&!model.classList.contains('big'))requestAnimationFrame(()=>{const r=stage.getBoundingClientRect();if(r.top<56||info.getBoundingClientRect().bottom>innerHeight)scrollTo({top:scrollY+r.top-64,behavior:calm?'auto':'smooth'})});
   const k=s.chip;chips.scrollTo({left:k.offsetLeft-chips.clientWidth/2+k.offsetWidth/2,behavior:calm?'auto':'smooth'})};
 try{api=window.Lab3D&&Lab3D(stage,{spots:SP,onSelect:show})}catch(e){console.error(e)}
 if(!api)stage.classList.add('nogl');
