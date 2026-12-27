@@ -21,7 +21,8 @@
   const els=document.querySelectorAll('.r');
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -70px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('on'));
   const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));let cur=null,tick=false;
-  const scr=()=>{tick=false;const d=document.documentElement;$('prog').style.transform=`scaleX(${d.scrollTop/Math.max(1,d.scrollHeight-innerHeight)})`;
+  let ly=scrollY;
+  const scr=()=>{tick=false;if(Math.abs(scrollY-ly)>8){snd.classList.toggle('away',scrollY>ly&&scrollY>innerHeight*.6);ly=scrollY}const d=document.documentElement;$('prog').style.transform=`scaleX(${d.scrollTop/Math.max(1,d.scrollHeight-innerHeight)})`;
     let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});const n=links[k]||null;if(n!==cur){if(cur)cur.classList.remove('cur');cur=n;if(n){n.classList.add('cur');const b=n.parentElement;b.scrollTo({left:n.offsetLeft-b.clientWidth/2+n.offsetWidth/2,behavior:calm?'auto':'smooth'})}}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(scr)}},{passive:true});scr();
   // turn-around viewer
