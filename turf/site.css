@@ -1,7 +1,7 @@
-:root{color-scheme:light;--ink:#10261a;--soft:#4a5f52;--rule:#cfdcd2;--night:#0a2e19;--turf:#0f4a28;--lime:#b4ec1e;--pale:#eef6e4;--d:"Baloo Chettan 2",Manjari,"Noto Sans Malayalam","Nirmala UI",sans-serif}
+:root{color-scheme:light;--ink:#10261a;--soft:#4a5f52;--rule:#cfdcd2;--night:#0a2e19;--turf:#0f4a28;--lime:#b4ec1e;--pale:#eef6e4;--d:"Anek Malayalam","Noto Sans Malayalam","Nirmala UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box}*{min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:66px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Noto Sans Malayalam","Nirmala UI","Malayalam Sangam MN",sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.7 "Anek Malayalam","Noto Sans Malayalam","Nirmala UI","Malayalam Sangam MN",sans-serif;overflow-x:clip}
 body.shut{overflow:hidden}
 h1,h2,h3{font-family:var(--d);line-height:1.3;margin:0;text-wrap:balance}
 h1,h2{font-weight:800}h3{font-size:22px;font-weight:600}
@@ -47,8 +47,9 @@ h1{font-size:clamp(35px,7vw,74px);line-height:1.18;max-width:13em;text-shadow:0 
 .key b{display:block;font:800 clamp(29px,4.4vw,48px)/1.2 var(--d);white-space:nowrap}.key span{display:block;font-size:16px;line-height:1.5}
 nav{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(--rule)}
 nav div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:var(--ink);text-decoration:none;font:600 18px/1.3 var(--d);padding:16px 12px 12px;min-height:50px}
-nav a.cur{box-shadow:inset 0 -4px 0 #3f9b1f}
+nav a.home{color:#1f7a34}nav a.cur{box-shadow:inset 0 -4px 0 #3f9b1f}
 #prog{position:absolute;left:0;top:0;height:3px;width:100%;background:#3f9b1f;transform:scaleX(0);transform-origin:0 0}
+.up{position:absolute;z-index:2;left:max(16px,calc(50% - 530px));top:18px;color:#fff;text-decoration:none;font:600 18px/1.3 var(--d);background:#0a2e19cc;border-radius:23px;padding:13px 20px 10px}
 /* parts */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(26px,5vw,60px);align-items:center}.two.top{align-items:start}
 figure{margin:0}figure img{width:100%;height:auto;border-radius:14px}figcaption{font-size:14px;color:var(--soft);margin-top:10px}
