@@ -1,0 +1,1 @@
+# Vision_2031_gups_parlikkad
