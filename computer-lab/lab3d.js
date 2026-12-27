@@ -1,7 +1,7 @@
 // Interactive 3D model of the 6 x 6 m Science & IT hub. Plain WebGL2, no libraries.
 // Metres: x runs west to east, z north (TV wall) to south, y up.
-window.Lab3D=function(host,{info,spots,onSelect}){
-const cv=host.querySelector('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+window.Lab3D=function(host,{info,spots,onSelect,clear,onFrame,view}){
+const cv=host.querySelector('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:!!clear,powerPreference:'high-performance'});
 if(!gl)return null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- geometry
@@ -112,7 +112,7 @@ const paint=()=>{grad(A.mon,'#0c5bd6','#7a35d8','#e2438f');txt('വിഷൻ',25
  grad(A.pos,'#13264a','#1d49b8');txt('സയൻസ് & IT ഹബ്ബ്',256,945,58,'#fff',800,480);x.fillStyle='#ffd426';x.fillRect(512,864,512,160);txt('⚠ സുരക്ഷ ആദ്യം',768,945,62,'#1a1a1a',800,480);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at2);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameteri(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8);kick()};
 // ---------- camera
-const VIEW={all:[-.62,.62,10.6,3,.75,3.05],it:[-.5,.62,7.2,2,.8,3.3],sci:[-1.25,.42,5.6,5.35,1.05,2.8],top:[0,1.5,10.6,3,0,3],door:[-.28,.2,4.6,3.35,1.15,2.6]};
+const VIEW={all:view||[-.62,.62,10.6,3,.75,3.05],it:[-.5,.62,7.2,2,.8,3.3],sci:[-1.25,.42,5.6,5.35,1.05,2.8],top:[0,1.5,10.6,3,0,3],door:[-.28,.2,4.6,3.35,1.15,2.6]};
 let cur=[...VIEW.all],goal=[...VIEW.all],sel=0,zone=0,night=0,nightG=0,on=0,onG=0,auto=!calm,seen=false,run=false,last=0,t=0,W=1,Hh=1,vis={},mvp=I,eye=[0,0,0],big=1;
 cur[2]*=1.25;
 const kick=()=>{if(!run&&seen){run=true;last=0;requestAnimationFrame(frame)}};
@@ -122,10 +122,10 @@ const frame=now=>{if(!seen){run=false;return}const dt=last?Math.min((now-last)/1
  if(auto&&!sel)goal[0]=-.62+Math.sin(t*.22)*.55;let moving=auto;for(let i=0;i<6;i++){const d=goal[i]-cur[i];cur[i]+=d*k;if(Math.abs(d)>.0008)moving=true}night+=(nightG-night)*k;on+=(onG-on)*Math.min(1,dt*(calm?60:1.1));
  const D=cur[2]*(big>1?1+(big-1)*.6:1),cp=Math.cos(cur[1]);eye=[cur[3]+D*cp*Math.sin(cur[0]),cur[4]+D*Math.sin(cur[1]),cur[5]+D*cp*Math.cos(cur[0])];const tg=[cur[3],cur[4],cur[5]];mvp=mul(persp(.72,W/Hh,.15,60),look(eye,tg));
  vis={N:eye[2]>0,S:eye[2]<6,W:eye[0]>0,E:eye[0]<6};
- gl.viewport(0,0,cv.width,cv.height);const b=night;gl.clearColor(.86*(1-b)+.045*b,.91*(1-b)+.07*b,.97*(1-b)+.15*b,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(P1.p);const u=P1.u;gl.uniformMatrix4fv(u('V'),false,mvp);gl.uniformMatrix4fv(u('S'),false,SM);gl.uniform1i(u('A'),0);gl.uniform1i(u('D'),1);gl.uniform3fv(u('L'),SUN);gl.uniform3fv(u('E'),eye);gl.uniform1f(u('night'),night);gl.uniform1f(u('on'),on*1.1);gl.uniform1f(u('sel'),sel);gl.uniform1f(u('pulse'),Math.sin(t*4)*.5+.5);gl.uniform1f(u('zone'),zone);
+ gl.viewport(0,0,cv.width,cv.height);const b=night;clear?gl.clearColor(0,0,0,0):gl.clearColor(.86*(1-b)+.045*b,.91*(1-b)+.07*b,.97*(1-b)+.15*b,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(P1.p);const u=P1.u;gl.uniformMatrix4fv(u('V'),false,mvp);gl.uniformMatrix4fv(u('S'),false,SM);gl.uniform1i(u('A'),0);gl.uniform1i(u('D'),1);gl.uniform3fv(u('L'),SUN);gl.uniform3fv(u('E'),eye);gl.uniform1f(u('night'),night);gl.uniform1f(u('on'),on*1.1);gl.uniform1f(u('sel'),sel);gl.uniform1f(u('pulse'),Math.sin(t*4)*.5+.5);gl.uniform1f(u('zone'),zone);
  const dr=(g,m)=>{gl.uniformMatrix4fv(u('M'),false,m);gl.bindVertexArray(R[g].a);gl.drawArrays(gl.TRIANGLES,0,R[g].n)};dr('base',I);for(const g of'NSWE')if(vis[g])dr(g,I);
  const a=calm?0:t*7,c=Math.cos(a),s=Math.sin(a);if(vis.E)dr('fan',new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,5.915,2.21,4.35,1]));const f=1+(calm?0:.16*Math.sin(t*17)+.08*Math.sin(t*29));dr('flame',new Float32Array([1,0,0,0,0,f,0,0,0,0,1,0,5.66,1.06,3.43,1]));
- place();requestAnimationFrame(frame)};
+ place();if(onFrame){onFrame();onFrame=null}requestAnimationFrame(frame)};
 // ---------- touch, mouse, keys
 const pts=new Map();let moved=0,pinch=0;const manual=()=>{auto=false;host.classList.add('used')};
 cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);if(pts.size==1)moved=0;pinch=0});
