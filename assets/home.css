@@ -42,3 +42,7 @@
 }
 @media(prefers-reduced-motion:reduce){.stage,.stage *{transition:none!important}}
 @media(min-width:821px){.models{filter:drop-shadow(0 26px 26px #0007)}}
+/* the request, signed as on the turf page */
+.plea{background:#0f4a28;color:#fff;text-align:center;padding-block:clamp(60px,8vw,110px)}.plea p{font-size:20px}.plea .ask{background:none;padding:0;font-size:clamp(20px,2.2vw,27px);line-height:1.75;max-width:36em;margin:20px auto 34px;text-wrap:pretty}
+.plea .sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.plea .sign div{background:#0a2e19;border-radius:8px;padding:26px 14px 22px;font-size:18px;line-height:1.6}.plea .sign h3{color:#b4ec1e;font-size:23px;margin-bottom:6px}
+@media(max-width:820px){.plea .sign{grid-template-columns:minmax(0,1fr)}}
